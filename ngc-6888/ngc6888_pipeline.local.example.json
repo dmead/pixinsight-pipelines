@@ -1,0 +1,21 @@
+{
+   "paths": {
+      "raw": "C:/Astro/NGC-6888/raw",
+      "nightsDir": "C:/Astro/NGC-6888/calibrated",
+      "calibrated": "C:/Astro/NGC-6888/calibrated",
+      "rejected": "C:/Astro/NGC-6888/rejected",
+      "bias": "C:/Astro/calibration/masterBias_BIN-1_3008x3028_gain0.xisf",
+      "work": "C:/Astro/NGC-6888/work",
+      "releaseDir": "C:/Astro/NGC-6888/release",
+      "gaiaDR3": ["C:/Astro/gaia/gdr3-1.0.0-01.xpsd", "C:/Astro/gaia/gdr3-1.0.0-16.xpsd"],
+      "gaiaDR3SP": "C:/Astro/gaia/dr3sp/gdr3sp-1.0.0-%02d.xpsd"
+   },
+   "calibrate": {
+      "nights": [["2025-04-28", "C:/Astro/calibration/flats/2025-04-29/MASTERS"],
+                 ["2025-06-02", "C:/Astro/calibration/flats/2025-06-03/MASTERS"]]
+   },
+   "stack": {
+      "src": ["C:/Astro/NGC-6888/all-calibrated-lights/lum-fits", "C:/Astro/NGC-6888/all-calibrated-lights/red-fits",
+              "C:/Astro/NGC-6888/calibrated/2025-04-28", "C:/Astro/NGC-6888/calibrated/2025-06-02"]
+   }
+}

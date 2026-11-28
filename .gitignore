@@ -1,0 +1,12 @@
+# PixInsight outputs never belong here
+*.xisf
+*.fits
+*.xdrz
+*.xnml
+*.png
+*.jpg
+*.log
+
+# per-machine folders for each pipeline (copy <script>.local.example.json)
+*.local.json
+!*.local.example.json

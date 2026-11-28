@@ -1,0 +1,15 @@
+{
+   "paths": {
+      "raw": "C:/Astro/BubbleNebula/raw",
+      "nightsDir": "C:/Astro/BubbleNebula/calibrated",
+      "calibrated": "C:/Astro/BubbleNebula/all-calibrated-lights",
+      "rejected": "C:/Astro/BubbleNebula/all-rejected-lights",
+      "bias": "C:/Astro/calibration/masterBias_BIN-1_3008x3028.xisf",
+      "flats": "C:/Astro/calibration/flats/MASTERS",
+      "work": "C:/Astro/BubbleNebula/work",
+      "releaseDir": "C:/Astro/BubbleNebula/release",
+      "gaiaDR3": ["C:/Astro/gaia/gdr3-1.0.0-01.xpsd", "C:/Astro/gaia/gdr3-1.0.0-16.xpsd"],
+      "gaiaDR3SP": "C:/Astro/gaia/dr3sp/gdr3sp-1.0.0-%02d.xpsd"
+   },
+   "blink": { "ref": "C:/Astro/BubbleNebula/work/stack/measurements.csv" }
+}

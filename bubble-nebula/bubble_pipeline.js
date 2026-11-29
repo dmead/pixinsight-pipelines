@@ -41,7 +41,7 @@
 #undef TITLE
 
 var CONFIG = {
-   name: "BubbleNebula_combined_2026-11-23",                   // file names in <work>/proc/colour and /final
+   name: "BubbleNebula_combined_2026-11-29",                   // file names in <work>/proc/colour and /final
    run: ["stack", "crop", "process", "colour", "finish", "release"],
    // folders: placeholders, set in bubble_pipeline.local.json (see the loader below the CONFIG block)
    paths: {
@@ -57,25 +57,17 @@ var CONFIG = {
       gaiaDR3SP: "<Gaia DR3/SP .xpsd files, %02d = 01 .. 20>",
       gaiaDR3SPCount: 20
    },
-   calibrate: { nights: ["2026-11-19", "2026-11-20"] },
-   blink: { nights: ["2026-11-19", "2026-11-20"],
+   calibrate: { nights: ["2026-11-28"] },
+   blink: { nights: ["2026-11-28"],
             ref: "<measurements.csv of the last stack>",         // metrics of the last stack
             maxEcc: 0.83, softFwhm: 1.5, fewStars: 0.5, noisy: 1.5 },
    file: {
-      nights: ["2026-11-19", "2026-11-20"],
+      nights: ["2026-11-28"],
       // [stem or stem prefix, reason]: verdicts from the blink sheet
       rejects: [
-         ["2026-11-19_19-22-30_oxygen3", "trailed (stars are short streaks)"],
-         ["2026-11-19_19-53-24_oxygen3", "cloud: 1235 stars vs 2600, e 0.82"],
-         ["2026-11-19_20-08-45_oxygen3", "trailed / cloud: 97 stars, e 0.98"],
-         ["2026-11-19_21-00-20_halpha", "cloud: 908 stars vs 2500, noise 1.8x"],
-         ["2026-11-19_21-55-45_halpha", "cloud: 1172 stars, noise 1.6x"],
-         ["2026-11-19_22-19-32_sulfur", "cloud: 2037 stars vs 2900, noise 1.8x"],
-         ["2026-11-19_22-30-00_sulfur", "clouded out: 391 stars, noise 3.0x"],
-         ["2026-11-19_22-40-18_sulfur", "clouded out: 461 stars, noise 2.8x"],
-         ["2026-11-19_22-50-53_sulfur", "clouded out: 477 stars, noise 2.8x"],
-         ["2026-11-19_23-01-14_sulfur", "clouded out: 193 stars, noise 3.4x"],
-         ["2026-11-20_", "uncooled (+8 to +9 C) and soft: FWHM 1.4-1.6x, ~900 stars vs 2500"]
+         ["2026-11-28_22-45-42_oxygen3", "soft and elongated: FWHM 3.3\" vs 2.2\", e 0.82"],
+         ["2026-11-29_00-52-18_sulfur", "cloud: 994 stars vs 2900, strong gradient"],
+         ["2026-11-29_01-10-44_sulfur", "trailed: 93 stars, e 0.99"]
       ]
    },
    stack: {

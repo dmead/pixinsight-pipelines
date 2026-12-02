@@ -148,7 +148,7 @@ var CONFIG = {
    // crops and labels by sky position, so they land on the same objects whatever the crop of a stack
    crops: [["bubble", 350.1822, 61.1809, 2700, 1800], ["lobster_claw", 349.1715, 60.7125, 1800, 1350]],
    release: {
-      name: "BubbleNebula_SHO_v4",
+      name: "BubbleNebula_SHO_v5",
       circles: [["Bubble Nebula", 350.1822, 61.1809, 5], ["M52", 351.2000, 61.5933, 13]],   // diameter in arcmin
       // [text, RA, Dec, dx, dy]: label anchor = the sky point's pixel + (dx, dy), on dark sky
       labels: [["Bubble Nebula (NGC 7635)", 350.1822, 61.1809, 233, -177], ["M52 (NGC 7654)", 351.2000, 61.5933, 0, 468],

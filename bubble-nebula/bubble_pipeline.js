@@ -41,7 +41,7 @@
 #undef TITLE
 
 var CONFIG = {
-   name: "BubbleNebula_combined_2026-11-29",                   // file names in <work>/proc/colour and /final
+   name: "BubbleNebula_combined_2026-12-01",                   // file names in <work>/proc/colour and /final
    run: ["stack", "crop", "process", "colour", "finish", "release"],
    // folders: placeholders, set in bubble_pipeline.local.json (see the loader below the CONFIG block)
    paths: {
@@ -57,17 +57,19 @@ var CONFIG = {
       gaiaDR3SP: "<Gaia DR3/SP .xpsd files, %02d = 01 .. 20>",
       gaiaDR3SPCount: 20
    },
-   calibrate: { nights: ["2026-11-28"] },
-   blink: { nights: ["2026-11-28"],
+   calibrate: { nights: ["2026-11-30"] },
+   blink: { nights: ["2026-11-30"],
             ref: "<measurements.csv of the last stack>",         // metrics of the last stack
             maxEcc: 0.83, softFwhm: 1.5, fewStars: 0.5, noisy: 1.5 },
    file: {
-      nights: ["2026-11-28"],
+      nights: ["2026-11-30"],
       // [stem or stem prefix, reason]: verdicts from the blink sheet
       rejects: [
-         ["2026-11-28_22-45-42_oxygen3", "soft and elongated: FWHM 3.3\" vs 2.2\", e 0.82"],
-         ["2026-11-29_00-52-18_sulfur", "cloud: 994 stars vs 2900, strong gradient"],
-         ["2026-11-29_01-10-44_sulfur", "trailed: 93 stars, e 0.99"]
+         ["2026-11-30_19-18-38_oxygen3", "cloud arriving: 1662 stars vs 2560, sky 2x, noise 1.5x"],
+         ["2026-11-30_19-33-40_oxygen3", "clouded out: 33 stars"],
+         ["2026-11-30_19-49-45_oxygen3", "clouded out: 70 stars"],
+         ["2026-11-30_20-", "clouded out: Ha 12-52 stars, noise 2.1-3.5x"],
+         ["2026-11-30_21-", "clouded out: S2 23-88 stars, cloud blotches"]
       ]
    },
    stack: {
@@ -936,6 +938,11 @@ function annotate(w, out) {
 }
 function stageRelease() {
    var R = CONFIG.release, rel = CONFIG.paths.releaseDir + "/" + R.name, N = rel + "/" + R.name; ensureDir(rel);
+   // a release is never silently replaced by a different stack: SOURCE.txt names the stack a release was made from
+   var src = CONFIG.name + " @ " + CONFIG.paths.work, mark = rel + "/SOURCE.txt";
+   if (File.exists(N + "_full.xisf") && !R.overwrite && !(File.exists(mark) && File.readTextFile(mark).trim() == src))
+      throw new Error("release " + R.name + " already exists from another stack: bump CONFIG.release.name");
+   File.writeTextFile(mark, src + "\n");
    var ref = ImageWindow.open(PROC + "/linear/RGB_linear_spcc.xisf")[0];
    [["_starless", "_starless"], ["", "_full"]].forEach(function (s) {
       var t = ImageWindow.open(PROC + "/colour/" + colourName() + s[0] + ".xisf")[0]; t.mainView.id = "REL";
